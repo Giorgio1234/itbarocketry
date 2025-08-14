@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ITBA Rocketry Team — IREC</title>
+  <meta name="description" content="Equipo argentino del ITBA que compite en IREC (Intercollegiate Rocket Engineering Competition)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="flag-accent" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🚀</div>
+        <span>ITBA Rocketry Team <span title="Argentina">🇦🇷</span></span>
+      </div>
+      <nav aria-label="Primaria">
+        <a href="#about">Sobre IREC</a>
+        <a href="#cohetes">Cohetes</a>
+        <a href="#logros">Logros</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="cta">
+        <button class="btn btn-ghost" id="starsToggle" title="Alternar estrellas">✨ Modo estrellas</button>
+        <a href="#sumate" class="btn btn-primary">Sumate al equipo</a>
+        <button class="btn btn-ghost menu-toggle" id="menuBtn" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">Academia · Ingeniería · Espacio</div>
+        <h1 class="title">Equipo argentino de cohetería del <span class="gradient">ITBA</span> compitiendo en <abbr title="Intercollegiate Rocket Engineering Competition">IREC</abbr></h1>
+        <p class="lead">Diseñamos, construimos y lanzamos cohetes 🛰️ fabricados por estudiantes para competir en la IREC —la competencia universitaria de cohetería más grande del mundo— y representar a <strong>Argentina</strong> con orgullo 🇦🇷.</p>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="#logros">Ver logros</a>
+          <a class="btn btn-ghost" href="#cohetes">Nuestros cohetes</a>
+        </div>
+        <div class="quick">
+          <div class="chip">🏆 3º en Híbridos — IREC 2025 <a href="https://www.instagram.com/p/DLkSF2mPpYH/" target="_blank" rel="noopener" style="margin-left:6px">(fuente)</a></div>
+          <div class="chip">📍 2025: Midland, Texas <a href="https://www.spaceportamerica.com/esra-announces-change-of-venue-for-2025-irec/" target="_blank" rel="noopener" style="margin-left:6px">(info)</a></div>
+          <div class="chip">👥 +50 estudiantes</div>
+          <div class="chip">🧪 Propulsión híbrida & COTS</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px; font-family:'Exo 2'">Misión 10k ft · 3 km 🎯</h3>
+        <p class="muted" style="margin:0">Categorías 10.000 ft y 30.000 ft. Carga útil de 4 kg. Recuperación y reutilización con paracaídas. Jurado con referentes de la industria aeroespacial. </p>
+        <div class="chip" style="margin-top:12px">ℹ️ <a style="color:inherit" target="_blank" rel="noopener" href="https://spaceportamericacup.com/participate/">¿Qué es la IREC?</a></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">¿Qué es IREC / Spaceport America Cup? 🌎</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>La competencia</h3>
+          <p class="muted">La IREC (Intercollegiate Rocket Engineering Competition) reúne a más de 120–150 equipos universitarios de decenas de países para lanzar cohetes en categorías de 10.000 y 30.000 pies, con motores sólidos, líquidos o híbridos.</p>
+          <p class="source"><a target="_blank" rel="noopener" href="https://spaceportamericacup.com/news/">Fuente Spaceport America Cup</a></p>
+        </article>
+        <article class="card">
+          <h3>2025: nuevo sitio</h3>
+          <p class="muted">En 2025, ESRA anunció el cambio de sede a <strong>Midland International Air & Space Port (Texas)</strong>, del 9 al 14 de junio.</p>
+          <p class="source"><a target="_blank" rel="noopener" href="https://www.spaceportamerica.com/esra-announces-change-of-venue-for-2025-irec/">Comunicado ESRA</a></p>
+        </article>
+        <article class="card">
+          <h3>Orgullo argentino 🇦🇷</h3>
+          <p class="muted">El ITBA Rocketry Team representa a la Argentina, con proyectos que incluyen cohetes híbridos propios y cargas útiles científicas.</p>
+          <p class="source"><a target="_blank" rel="noopener" href="https://www.facebook.com/itbauniversidad/photos/-el-itba-rocketry-team-vuelve-al-spaceport-america-cup-por-tercer-a%C3%B1o-consecutiv/644108381295954/">Publicación institucional</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cohetes">
+      <h2 class="section-title">Nuestros cohetes principales 🚀</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>LANÍN 🗻</h3>
+          <ul class="muted">
+            <li>Propulsión: <strong>Híbrida</strong></li>
+            <li>Altitud objetivo: <strong>~10.000 ft (≈ 3.000 m)</strong></li>
+            <li>Carga útil: <strong>4 kg</strong></li>
+            <li>Recuperación: paracaídas principal + drogue</li>
+          </ul>
+          <p class="source"><a target="_blank" rel="noopener" href="https://www.itba.edu.ar/agenda/ap-mecanica-experiencia-cohete/">Evento ITBA (Lanin)</a></p>
+        </div>
+        <div class="card">
+          <h3>PIONERO 🧭</h3>
+          <ul class="muted">
+            <li>Estructuras compuestas y bulkheads de alto rendimiento</li>
+            <li>Diseño iterativo 2024→2025</li>
+          </ul>
+          <p class="source"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/DLkSF2mPpYH/">Post Mecánica ITBA</a></p>
+        </div>
+        <div class="card">
+          <h3>THEROS 🛰️</h3>
+          <ul class="muted">
+            <li>Proyecto formativo del equipo (histórico)</li>
+            <li>Vuelo validado a ~800 m</li>
+          </ul>
+          <p class="source"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Clj5lLvpkqJ/">Reel ITBA (Theros I)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="logros">
+      <h2 class="section-title">Logros y hitos 🏁</h2>
+      <div class="grid grid-2">
+        <div class="card timeline">
+          <div class="t-item">
+            <h3>2025 — Podio en categoría Híbridos</h3>
+            <p class="muted">3º puesto en IREC 2025 (Midland, TX) con los cohetes <em>LANIN</em> y <em>PIONERO</em>.</p>
+            <p class="source"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/DLkSF2mPpYH/">Fuente (Mecánica ITBA)</a></p>
+          </div>
+          <div class="t-item">
+            <h3>2024 — Podio de categoría</h3>
+            <p class="muted">El proyecto del ITBA finalizó en el podio de su categoría y fue el único de su segmento en completar la misión.</p>
+            <p class="source"><a target="_blank" rel="noopener" href="https://diarioresumen.com.ar/sociedad/pilarense-se-trajo-un-podio-de-la-competencia-espacial-en-estados-unidos/">Nota Resumen (2024)</a></p>
+          </div>
+          <div class="t-item">
+            <h3>2023–2024 — Primer híbrido latinoamericano en la competencia</h3>
+            <p class="muted">Hito reconocido en medios y eventos institucionales del ITBA.</p>
+            <p class="source"><a target="_blank" rel="noopener" href="https://aeroespacio.com.ar/el-rocketry-team-del-itba-alumnos-universitarios-que-participaran-del-mundial-de-lanzamiento-de-cohetes/">Aeroespacio (contexto)</a></p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Indicadores</h3>
+          <ul class="muted" style="margin-top:6px">
+            <li>👩‍🔧 +50 estudiantes de múltiples carreras</li>
+            <li>🧪 Ensayos de banco, CFD/FEM, y validación de subsistemas</li>
+            <li>🌐 Difusión y vocaciones STEM en colegios y medios</li>
+          </ul>
+          <div class="chip" style="margin-top:10px">📸 Galería — pronto</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h2 class="section-title">Galería 📷</h2>
+      <div class="grid grid-3">
+        <div class="ph">Imagen del taller / banco de ensayos</div>
+        <div class="ph">Integración de LANÍN</div>
+        <div class="ph">Lanzamiento en IREC</div>
+      </div>
+      <p class="muted" style="margin-top:8px">Podés reemplazar estos placeholders por fotos propias del equipo.</p>
+    </section>
+
+    <section id="sponsors">
+      <h2 class="section-title">Sponsors y alianzas 🤝</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>¿Por qué apoyar?</h3>
+          <ul class="muted">
+            <li>Visibilidad en ferias, redes y en el cohete</li>
+            <li>Acceso a talento del ecosistema aeroespacial</li>
+            <li>Proyectos con impacto en I+D y divulgación</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Paquetes sugeridos</h3>
+          <ul class="muted">
+            <li>🌟 <strong>Partner Titular</strong> — branding en fuselaje y paracaídas</li>
+            <li>🚀 <strong>Propulsión</strong> — ensayos y banco de pruebas</li>
+            <li>🛰️ <strong>Payload</strong> — sensores, telemetría, software</li>
+          </ul>
+          <a class="btn btn-primary" href="#contacto">Quiero ser sponsor</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sumate">
+      <h2 class="section-title">Sumate al equipo 👩‍🚀👨‍🚀</h2>
+      <div class="card">
+        <p class="muted">Si estudiás en el ITBA y te interesan estructuras, propulsión, aviónica, payload, integración o gestión, ¡sumate! No hace falta experiencia previa, sí ganas de aprender y trabajar en equipo.</p>
+        <a class="btn btn-ghost" href="#contacto">Escribinos</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contacto ✉️</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Escribinos</h3>
+          <p class="muted">Para prensa, sponsors o estudiantes: enviá un mail o mensaje directo.</p>
+          <p><a class="btn btn-primary" href="mailto:rocketry@itba.edu.ar">rocketry@itba.edu.ar</a></p>
+          <p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/itbauniversidad/">Instagram ITBA</a></p>
+        </div>
+        <div class="card">
+          <h3>Ubicación</h3>
+          <p class="muted">Parque Patricios — Ciudad de Buenos Aires, Argentina 🇦🇷</p>
+          <div class="ph">Mapa (insertar iframe o imagen)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <section class="footer-grid" style="max-width:1200px; margin:0 auto; padding:24px 20px;">
+      <div>
+        <div class="brand"><div class="logo">🚀</div><span>ITBA Rocketry Team</span></div>
+        <p class="muted" style="margin:8px 0 0">Hecho con ❤ en Argentina. © <span id="year"></span></p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Redes</h4>
+        <p class="social">
+          <a href="https://www.instagram.com/itbauniversidad/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/itbauniversidad/" target="_blank" rel="noopener">Facebook</a>
+        </p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Créditos</h4>
+        <p class="source"><a target="_blank" rel="noopener" href="https://spaceportamericacup.com/participate/">Sobre IREC</a> · <a target="_blank" rel="noopener" href="https://www.spaceportamerica.com/esra-announces-change-of-venue-for-2025-irec/">Sede 2025</a> · <a target="_blank" rel="noopener" href="https://www.instagram.com/p/DLkSF2mPpYH/">Podio 2025</a></p>
+      </div>
+    </section>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    // Mobile menu (simple)
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click', () => {
+      const nav = document.querySelector('nav');
+      nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Starfield animation
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [], w, h, running = true;
+
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({length: Math.min(200, Math.floor(w*h/8000))}, () => ({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        z: Math.random()*1 + 0.2,
+        r: Math.random()*1.1 + 0.2,
+        vx: (Math.random()-.5)*0.15,
+        vy: (Math.random()-.5)*0.15
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw(){
+      if(!running) return;
+      ctx.clearRect(0,0,w,h);
+      for(const s of stars){
+        s.x += s.vx; s.y += s.vy;
+        if(s.x<0) s.x=w; if(s.x>w) s.x=0; if(s.y<0) s.y=h; if(s.y>h) s.y=0;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(200,220,255,${0.35 + s.z*0.6})`;
+        ctx.shadowColor = '#8ab4ff';
+        ctx.shadowBlur = 8*s.z;
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Toggle stars
+    const starsToggle = document.getElementById('starsToggle');
+    starsToggle.addEventListener('click', () => {
+      running = !running;
+      if(running) draw();
+      starsToggle.textContent = running ? '✨ Modo estrellas' : '🌑 Fondo estático';
+    });
+  </script>
+</body>
+</html>
