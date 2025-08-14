@@ -1,4 +1,4 @@
-    :root{
+:root{
       --bg:#070915;
       --bg-soft:#0b0f22;
       --card:#0e1433cc; /* glass */
@@ -18,8 +18,10 @@
     html,body{height:100%}
     body{
       margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--text); background:radial-gradient(1200px 800px at 10% -10%, #12204a 0%, transparent 50%), radial-gradient(1000px 600px at 110% 10%, #1a0f38 0%, transparent 50%), var(--bg);
+      color:var(--text); 
       line-height:1.5; overflow-x:hidden;
+      /* Simple solid background - no gradients */
+      background: var(--bg) !important;
     }
     /* Starfield (canvas behind everything) */
     #stars{position:fixed; inset:0; z-index:-1; background:transparent}
@@ -28,8 +30,8 @@
     .flag-accent{position:fixed; inset:auto 0 0 0; height:6px; z-index:50; background:linear-gradient(90deg, var(--flag-blue), #fff, var(--flag-blue-2)); opacity:.7}
 
     header{
-      position:sticky; top:0; z-index:40; backdrop-filter: blur(8px); background:linear-gradient(180deg, rgba(5,8,20,.75), rgba(5,8,20,.35));
-      border-bottom:1px solid rgba(255,255,255,.06);
+      position:sticky; top:0; z-index:40; backdrop-filter: blur(8px); background:transparent;
+      border-bottom:none;
     }
     .nav{max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
     .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
@@ -50,7 +52,7 @@
     .title{font-family:"Exo 2", Inter, sans-serif; font-size: clamp(28px, 6vw, 56px); font-weight:800; line-height:1.05; margin:10px 0}
     .title .gradient{background:linear-gradient(90deg, #fff, var(--accent), var(--accent-2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
     .lead{color:#cfe1ff; font-size: clamp(16px, 2.2vw, 20px)}
-    .hero-card{background:var(--card); border:1px solid rgba(255,255,255,.08); padding:18px; border-radius:var(--radius)}
+    .hero-card{background:transparent; border:none; padding:18px; border-radius:var(--radius)}
     .quick{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px}
     .chip{display:flex; gap:8px; align-items:center; background:rgba(255,255,255,.06); padding:10px 12px; border-radius:999px; font-size:14px}
 
@@ -60,9 +62,111 @@
     .grid{display:grid; gap:16px}
     .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card{background:transparent; border:none; border-radius:var(--radius); padding:18px; box-shadow:none}
     .card h3{margin:0 0 6px; font-family:"Exo 2"}
     .muted{color:var(--muted)}
+
+    /* Remove all horizontal breaks: section backgrounds, borders, and box-shadows */
+    section, .card, .hero-card, header, footer {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+
+    /* Remove dark overlays between sections */
+    body > section, main > section {
+      background: transparent !important;
+    }
+
+    /* Clean mobile layout like the examples */
+    @media (max-width: 640px){
+      nav{display:none}
+      .menu-toggle{display:inline-flex}
+      .grid-2,.grid-3{grid-template-columns:1fr}
+      .quick{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(7,9,21,.95);
+        backdrop-filter: blur(12px);
+        border-bottom: none;
+        padding: 16px 0;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        flex: 1;
+      }
+      .brand .logo {
+        width: 36px;
+        height: 36px;
+      }
+      .cta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .cta .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        border-radius: 12px;
+        white-space: nowrap;
+      }
+      .cta .btn-primary {
+        padding: 12px 20px;
+        font-size: 15px;
+      }
+      .menu-toggle {
+        padding: 10px 12px;
+        margin: 0;
+      }
+    }
+
+    /* Remove any top/bottom border from cards and sections */
+    .card, section {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    /* Muted links for cards and sources */
+    .card a,
+    .source a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--muted);
+      transition: color .2s, border-color .2s;
+    }
+    .card a:hover,
+    .source a:hover {
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    /* Style all hyperlinks to match site design */
+    a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    a:hover {
+      color: var(--accent);
+    }
+    /* Exception for buttons and nav links */
+    .btn, .btn a, nav a, .brand a {
+      color: inherit;
+    }
 
     /* Timeline */
     .timeline{position:relative; margin-left:10px}
@@ -71,7 +175,7 @@
     .t-item:before{content:""; position:absolute; left:-22px; top:6px; width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 0 3px rgba(125,211,252,.25)}
 
     /* Footer */
-    footer{border-top:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25)}
+    footer{border-top:none; background:transparent}
     .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px}
     .social a{margin-right:10px}
     .source{font-size:12px}

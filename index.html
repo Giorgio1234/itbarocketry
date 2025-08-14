@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <!-- Alternate language -->
+  <link rel="alternate" hreflang="en" href="index-en.html" />
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -29,6 +31,7 @@
       </nav>
       <div class="cta">
         <button class="btn btn-ghost" id="starsToggle" title="Alternar estrellas">✨ Modo estrellas</button>
+        <a id="langSwitch" href="index-en.html" class="btn btn-ghost" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
         <a href="#sumate" class="btn btn-primary">Sumate al equipo</a>
         <button class="btn btn-ghost menu-toggle" id="menuBtn" aria-label="Abrir menú">☰</button>
       </div>
@@ -53,8 +56,8 @@
         </div>
       </div>
       <div class="hero-card">
-        <h3 style="margin:0 0 8px; font-family:'Exo 2'">Misión 10k ft · 3 km 🎯</h3>
-        <p class="muted" style="margin:0">Categorías 10.000 ft y 30.000 ft. Carga útil de 4 kg. Recuperación y reutilización con paracaídas. Jurado con referentes de la industria aeroespacial. </p>
+        <h3 style="margin:0 0 8px; font-family:'Exo 2'">Misión 10.000 ft · 3 km 🎯</h3>
+        <p class="muted" style="margin:0">Categorías 10.000 ft y 30.000 ft. Carga útil de 4 kg. Recuperación y reutilización con paracaídas. Jurado con referentes de la industria aeroespacial.</p>
         <div class="chip" style="margin-top:12px">ℹ️ <a style="color:inherit" target="_blank" rel="noopener" href="https://spaceportamericacup.com/participate/">¿Qué es la IREC?</a></div>
       </div>
     </section>
@@ -233,6 +236,18 @@
       const nav = document.querySelector('nav');
       nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
     });
+
+    // Language switch: keep equivalent section when switching to EN
+    (function(){
+      const map = { '#about':'#about', '#cohetes':'#rockets', '#logros':'#achievements', '#galeria':'#gallery', '#sponsors':'#sponsors', '#sumate':'#join', '#contacto':'#contact' };
+      const btn = document.getElementById('langSwitch');
+      btn?.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const hash = location.hash;
+        const targetHash = map[hash] || '';
+        location.href = `${btn.getAttribute('href')}${targetHash}`;
+      });
+    })();
 
     // Starfield animation
     const canvas = document.getElementById('stars');
